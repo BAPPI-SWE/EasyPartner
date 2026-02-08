@@ -1,0 +1,166 @@
+{
+  "project_info": {
+    "project_number": "159099178760",
+    "project_id": "easyfood-bappi",
+    "storage_bucket": "easyfood-bappi.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:159099178760:android:c45fdfb214eef90feb66bd",
+        "android_client_info": {
+          "package_name": "com.yumzy.easyadmin"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "159099178760-bo1qn5ud3jcd76butroa0rb4im79hufk.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.yumzy.easyadmin",
+            "certificate_hash": "7a2aa757606b1fa1d109eb5823d103168ab7192e"
+          }
+        },
+        {
+          "client_id": "159099178760-d5fgv91td8epre725mt467qghst0r260.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAc0QSnOE4CXs0u0HcnjFN9UdcSfvtYn_w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "159099178760-d5fgv91td8epre725mt467qghst0r260.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:159099178760:android:7af31e4b81475656eb66bd",
+        "android_client_info": {
+          "package_name": "com.yumzy.easyagent"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "159099178760-809c39b4lrci6pi6rg4g2mc9p2p78b9b.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.yumzy.easyagent",
+            "certificate_hash": "7a2aa757606b1fa1d109eb5823d103168ab7192e"
+          }
+        },
+        {
+          "client_id": "159099178760-d5fgv91td8epre725mt467qghst0r260.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAc0QSnOE4CXs0u0HcnjFN9UdcSfvtYn_w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "159099178760-d5fgv91td8epre725mt467qghst0r260.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:159099178760:android:46f575f5a5edb69feb66bd",
+        "android_client_info": {
+          "package_name": "com.yumzy.easyfood"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "159099178760-2i7266fj6i8jh2tv05cgdff177jamjl5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.yumzy.easyfood",
+            "certificate_hash": "7a2aa757606b1fa1d109eb5823d103168ab7192e"
+          }
+        },
+        {
+          "client_id": "159099178760-943tm3a6ajn2uvqh8oksj558ihim2cpd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.yumzy.easyfood",
+            "certificate_hash": "7eb7047d5608c4d2bd0be9dbd68479e729d6d6cd"
+          }
+        },
+        {
+          "client_id": "159099178760-d5fgv91td8epre725mt467qghst0r260.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAc0QSnOE4CXs0u0HcnjFN9UdcSfvtYn_w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "159099178760-d5fgv91td8epre725mt467qghst0r260.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:159099178760:android:8ecb3461819d6ff5eb66bd",
+        "android_client_info": {
+          "package_name": "com.yumzy.easypartner"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "159099178760-oibpvb86estq25beho62t0c7id9ekjfm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.yumzy.easypartner",
+            "certificate_hash": "7a2aa757606b1fa1d109eb5823d103168ab7192e"
+          }
+        },
+        {
+          "client_id": "159099178760-d5fgv91td8epre725mt467qghst0r260.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAc0QSnOE4CXs0u0HcnjFN9UdcSfvtYn_w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "159099178760-d5fgv91td8epre725mt467qghst0r260.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
