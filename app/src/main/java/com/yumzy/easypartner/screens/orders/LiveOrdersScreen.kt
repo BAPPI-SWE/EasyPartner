@@ -2,6 +2,7 @@ package com.yumzy.easypartner.screens.orders
 
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -37,53 +38,70 @@ import java.util.*
 fun LiveOrdersScreen(loggedInRestaurant: MiniRestaurant) {
     var partnerOrders by remember { mutableStateOf<List<PartnerOrder>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(loggedInRestaurant.name) {
         val db = Firebase.firestore
+        val partnerName = loggedInRestaurant.name?.trim() ?: ""
+
+        Log.d("LiveOrdersScreen", "Starting listener for partner: $partnerName")
+
         val listener = db.collection("orders")
             .whereIn("orderStatus", listOf("Pending", "Accepted", "Preparing", "On the way"))
-            .limit(50)
             .addSnapshotListener { snapshot, error ->
                 if (error != null) {
+                    Log.e("LiveOrdersScreen", "Firestore error: ${error.message}", error)
+                    errorMessage = "Error loading orders: ${error.message}"
                     isLoading = false
                     return@addSnapshotListener
                 }
 
                 if (snapshot != null) {
+                    Log.d("LiveOrdersScreen", "Received ${snapshot.documents.size} total orders")
                     val newPartnerOrders = mutableListOf<PartnerOrder>()
-                    val partnerName = loggedInRestaurant.name
 
                     for (doc in snapshot.documents) {
-                        val allItems = doc.get("items") as? List<Map<String, Any>> ?: emptyList()
+                        try {
+                            val allItems = doc.get("items") as? List<Map<String, Any>> ?: emptyList()
+                            Log.d("LiveOrdersScreen", "Order ${doc.id} has ${allItems.size} items")
 
-                        val partnerItems = allItems.mapNotNull { itemMap ->
-                            val itemMiniResName = itemMap["miniResName"] as? String ?: ""
-                            val cleanPartnerName = partnerName?.trim()
-                            val cleanItemResName = itemMiniResName.trim()
+                            val partnerItems = allItems.mapNotNull { itemMap ->
+                                val itemMiniResName = itemMap["miniResName"] as? String ?: ""
+                                val cleanPartnerName = partnerName.trim()
+                                val cleanItemResName = itemMiniResName.trim()
 
-                            if (!cleanPartnerName.isNullOrBlank() && cleanItemResName.isNotEmpty() && cleanItemResName.equals(cleanPartnerName, ignoreCase = true)) {
-                                OrderItemDetail(
-                                    name = itemMap["itemName"] as? String ?: "Unknown",
-                                    quantity = (itemMap["quantity"] as? Number)?.toInt() ?: 0,
-                                    price = (itemMap["price"] as? Number)?.toDouble() ?: 0.0,
-                                    miniResName = itemMiniResName
+                                if (cleanPartnerName.isNotEmpty() && cleanItemResName.isNotEmpty() &&
+                                    cleanItemResName.equals(cleanPartnerName, ignoreCase = true)) {
+                                    Log.d("LiveOrdersScreen", "Found matching item for $partnerName in order ${doc.id}")
+                                    OrderItemDetail(
+                                        name = itemMap["itemName"] as? String ?: "Unknown",
+                                        quantity = (itemMap["quantity"] as? Number)?.toInt() ?: 0,
+                                        price = (itemMap["price"] as? Number)?.toDouble() ?: 0.0,
+                                        miniResName = itemMiniResName
+                                    )
+                                } else {
+                                    null
+                                }
+                            }
+
+                            if (partnerItems.isNotEmpty()) {
+                                val order = doc.toObject(PartnerOrder::class.java)?.copy(
+                                    id = doc.id,
+                                    items = partnerItems
                                 )
-                            } else {
-                                null
+                                if (order != null) {
+                                    Log.d("LiveOrdersScreen", "Added order ${doc.id} with ${partnerItems.size} items")
+                                    newPartnerOrders.add(order)
+                                }
                             }
-                        }
-
-                        if (partnerItems.isNotEmpty()) {
-                            val order = doc.toObject(PartnerOrder::class.java)?.copy(
-                                id = doc.id,
-                                items = partnerItems
-                            )
-                            if (order != null) {
-                                newPartnerOrders.add(order)
-                            }
+                        } catch (e: Exception) {
+                            Log.e("LiveOrdersScreen", "Error processing order ${doc.id}: ${e.message}", e)
                         }
                     }
+
                     partnerOrders = newPartnerOrders.sortedByDescending { it.createdAt }
+                    Log.d("LiveOrdersScreen", "Final partner orders count: ${partnerOrders.size}")
+                    errorMessage = null
                 }
                 isLoading = false
             }
@@ -105,12 +123,31 @@ fun LiveOrdersScreen(loggedInRestaurant: MiniRestaurant) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator()
                 }
+            } else if (errorMessage != null) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.padding(16.dp)
+                    ) {
+                        Text(
+                            errorMessage ?: "Unknown error",
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                }
             } else if (partnerOrders.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(Icons.Default.Storefront, "No orders", Modifier.size(64.dp), tint = Color.Gray)
                         Spacer(Modifier.height(16.dp))
                         Text("No active orders for your store right now.", color = Color.Gray)
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            "Partner: ${loggedInRestaurant.name}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.Gray
+                        )
                     }
                 }
             } else {
@@ -190,19 +227,21 @@ fun PartnerOrderCard(order: PartnerOrder, partnerName: String) {
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold
                     )
+                    Spacer(Modifier.height(4.dp))
                     Text(
-                        sdf.format(order.createdAt.toDate()),
+                        sdf.format(order.createdAt?.toDate() ?: Date()),
                         style = MaterialTheme.typography.bodySmall,
                         color = Color.Gray
                     )
                 }
-//                Text(
-//                    "৳${order.totalPrice}",
-//                    style = MaterialTheme.typography.titleLarge,
-//                    fontWeight = FontWeight.Bold,
-//                    color = MaterialTheme.colorScheme.primary,
-//                    modifier = Modifier.align(Alignment.CenterVertically)
-//                )
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(
+                        "৳${order.items.sumOf { it.price * it.quantity }}",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
             }
 
             Spacer(Modifier.height(12.dp))
