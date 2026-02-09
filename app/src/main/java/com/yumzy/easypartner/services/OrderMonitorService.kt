@@ -19,7 +19,9 @@ import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
 import com.yumzy.easypartner.MainActivity
 import com.yumzy.easypartner.OrderAlarmActivity
+
 import com.yumzy.easypartner.R
+
 
 class OrderMonitorService : Service() {
 
@@ -143,7 +145,7 @@ class OrderMonitorService : Service() {
         val pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE)
 
         return NotificationCompat.Builder(this, CHANNEL_ID_FOREGROUND)
-            .setContentTitle("Foodish Restaurant Active")
+            .setContentTitle("EasyFood Restaurant Active")
             .setContentText("Monitoring for new orders...")
             .setSmallIcon(R.mipmap.ic_launcher_round)
             .setContentIntent(pendingIntent)

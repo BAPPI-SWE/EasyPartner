@@ -22,10 +22,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.yumzy.easypartner" />
+                  <option name="mobileSdkAppId" value="1:159099178760:android:8ecb3461819d6ff5eb66bd" />
+                  <option name="projectId" value="easyfood-bappi" />
+                  <option name="projectNumber" value="159099178760" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />
